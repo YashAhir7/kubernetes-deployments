@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: role-bind-devloper
+  namespace: default
+subjects:
+- kind: User
+  name: kube1user
+  apiGroup: ""
+roleRef:
+  kind: ClusterRole #this must be role of ClusterRole"#
+  name: role-devloper 
+  apiGroup: ""

@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysqlapp
+spec:
+  selector:
+    matchLabels:
+      app: mysqlapp
+  template:
+    metadata:
+      labels:
+        app: mysqlapp
+    spec:
+      containers:
+      - name: mysqlapp
+        image: mysql:8.4.0
+        env:
+          - name: MYSQL_ROOT_PASSWORD
+            valueFrom: 
+              secretKeyRef:
+                name:  mysqlpass
+                key: mysqlpass  
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+        ports:
+        - containerPort: 3306

@@ -1,0 +1,26 @@
+  apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    name: limit-ranges
+  spec:
+    selector:
+      matchLabels:
+        app: limit-ranges
+    template:
+      metadata:
+        labels:
+          app: limit-ranges
+      spec:
+        containers:
+        - name: limit-ranges
+          image: busybox
+          resources:
+            requests:
+              memory: "300Mi"
+              cpu: "300m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+          command:
+            - sleep
+            - "3600"

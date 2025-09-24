@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docker-tomacat-exposeapp
+spec:
+  selector:
+    matchLabels:
+      app: docker-tomacat-exposeapp
+  template:
+    metadata:
+      labels:
+        app: docker-tomacat-exposeapp
+    spec:
+      containers:
+      - name: docker-tomacat-exposeapp
+        image: yashgal/test
+        imagePullPolicy: Always
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 80
+      imagePullSecrets:
+        - name:  myrepo

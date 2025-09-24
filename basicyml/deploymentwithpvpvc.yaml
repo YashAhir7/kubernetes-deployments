@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storagenode
+spec:
+  selector:
+    matchLabels:
+      app: storagenode
+  template:
+    metadata:
+      labels:
+        app: storagenode
+    spec:
+      volumes:
+        - name:  webdata
+          persistentVolumeClaim: 
+            claimName: kube-nfs-pvc
+      containers:
+      - name: storagenode
+        image: ngnix:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+          - name:  webdata
+            mountPath:  "usr/share/nginx/html"
